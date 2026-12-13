@@ -4,6 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kebab Never Sleeps</title>
+<meta name="description" content="Jeu mobile de gestion et d'adresse : tiens ton snack de kebab ouvert toute la nuit, sers tes clients, ouvre des restaurants dans huit quartiers et personnalise-les.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kebab Never Sleeps">
+<meta property="og:description" content="Jeu mobile de gestion et d'adresse : tiens ton snack de kebab ouvert toute la nuit, sers tes clients, ouvre des restaurants dans huit quartiers et personnalise-les.">
+<meta property="og:url" content="https://jikael93.github.io/">
+<meta property="og:image" content="https://jikael93.github.io/icon.png">
+<meta name="apple-itunes-app" content="app-id=6840573581">
+<link rel="icon" href="icon.png">
+<style>
+  .head { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+  .head img { width: 88px; height: 88px; border-radius: 20px; }
+  .head h1 { margin: 0; }
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+  .store { flex: 1 1 220px; display: block; padding: 14px 20px; border-radius: 16px; background: var(--accent); color: #1a1333; text-align: center; text-decoration: none; }
+  .store small { display: block; font-size: 0.85rem; }
+  .store b { font-size: 1.35rem; }
+  .store.soon { background: var(--panel); color: var(--muted); }
+</style>
 <style>
   :root { color-scheme: light dark; --bg: #0f0d24; --panel: #1b1840; --text: #f4f1ff; --muted: #b9b3d9; --accent: #ffd24a; --link: #7fe3ff; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -16,15 +34,39 @@
 </style>
 </head>
 <body><main>
-<h1>Kebab Never Sleeps</h1>
-<p>Jeu mobile de gestion et d'adresse : tiens ton snack de kebab ouvert toute la nuit, sers tes clients, ouvre des
-restaurants dans huit quartiers et personnalise-les.</p>
-<div class="card">
-  <p><strong>Télécharger</strong> : <a href="https://play.google.com/store/apps/details?id=com.kebabneversleeps.game">Google Play</a> · App Store (bientôt)</p>
-  <p><strong>Assistance</strong> : <a href="mailto:passada.app@gmail.com">passada.app@gmail.com</a></p>
-  <p><strong>Confidentialité</strong> : <a href="privacy.html">politique de confidentialité</a></p>
+<div class="head"><img src="icon.png" alt="" width="88" height="88"><h1>Kebab Never Sleeps</h1></div>
+<p data-t="pitch">Jeu mobile de gestion et d'adresse : tiens ton snack de kebab ouvert toute la nuit, sers tes clients, ouvre des restaurants dans huit quartiers et personnalise-les.</p>
+<div class="stores">
+  <a class="store" id="ios" href="https://apps.apple.com/app/id6840573581"><small data-t="get">Télécharger</small><b>App Store</b></a>
+  <span class="store soon" id="android"><small data-t="soon">Bientôt</small><b>Google Play</b></span>
 </div>
-<p class="muted">Éditeur : Passada. Ce site sert aussi le fichier <a href="app-ads.txt">app-ads.txt</a> demandé par les
-régies publicitaires.</p>
+<div class="card">
+  <p><strong data-t="support">Assistance</strong> : <a href="mailto:passada.app@gmail.com">passada.app@gmail.com</a></p>
+  <p><strong data-t="privacy">Confidentialité</strong> : <a href="privacy.html" data-t="policy">politique de confidentialité</a></p>
+</div>
+<p class="muted"><span data-t="publisher">Éditeur : Passada.</span> · <a href="app-ads.txt">app-ads.txt</a></p>
+<script>
+(function () {
+  var T = {"en":{"pitch":"A mobile game of management and quick hands: keep your kebab shop open all night, serve your customers, open restaurants in eight districts and make them your own.","get":"Download","soon":"Coming soon","support":"Support","privacy":"Privacy","policy":"privacy policy (in French)","publisher":"Publisher: Passada."},"de":{"pitch":"Ein Handyspiel für Management und Geschick: Halte deinen Kebab-Imbiss die ganze Nacht offen, bediene deine Kunden, eröffne Restaurants in acht Vierteln und gestalte sie nach deinem Geschmack.","get":"Herunterladen","soon":"Demnächst","support":"Hilfe","privacy":"Datenschutz","policy":"Datenschutzerklärung (auf Französisch)","publisher":"Herausgeber: Passada."},"es":{"pitch":"Juego móvil de gestión y habilidad: mantén tu local de kebab abierto toda la noche, atiende a tus clientes, abre restaurantes en ocho barrios y personalízalos.","get":"Descargar","soon":"Próximamente","support":"Asistencia","privacy":"Privacidad","policy":"política de privacidad (en francés)","publisher":"Editor: Passada."},"it":{"pitch":"Gioco mobile di gestione e abilità: tieni aperto il tuo locale di kebab tutta la notte, servi i clienti, apri ristoranti in otto quartieri e personalizzali.","get":"Scarica","soon":"Prossimamente","support":"Assistenza","privacy":"Privacy","policy":"informativa sulla privacy (in francese)","publisher":"Editore: Passada."}};
+  var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+  var lang = '';
+  for (var n = 0; n < list.length && !lang; n++) {
+    var code = String(list[n] || '').slice(0, 2).toLowerCase();
+    if (code === 'fr' || T[code]) lang = code;
+  }
+  if (!lang) lang = String(list[0] || '') ? 'en' : 'fr';
+  var dict = T[lang];
+  if (dict) {
+    document.documentElement.lang = lang;
+    var nodes = document.querySelectorAll('[data-t]');
+    for (var i = 0; i < nodes.length; i++) {
+      var value = dict[nodes[i].getAttribute('data-t')];
+      if (value) nodes[i].textContent = value;
+    }
+  }
+  var play = document.getElementById('android');
+  if (play && play.href && /android/i.test(navigator.userAgent)) play.parentNode.insertBefore(play, play.parentNode.firstChild);
+})();
+</script>
 </main></body>
 </html>
