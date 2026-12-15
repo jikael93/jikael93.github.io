@@ -42,12 +42,12 @@
 </div>
 <div class="card">
   <p><strong data-t="support">Assistance</strong> : <a href="mailto:passada.app@gmail.com">passada.app@gmail.com</a></p>
-  <p><strong data-t="privacy">Confidentialité</strong> : <a href="privacy.html" data-t="policy">politique de confidentialité</a></p>
+  <p><strong data-t="privacy">Confidentialité</strong> : <a id="policy" href="privacy.html" data-t="policy">politique de confidentialité</a></p>
 </div>
 <p class="muted"><span data-t="publisher">Éditeur : Passada.</span> · <a href="app-ads.txt">app-ads.txt</a></p>
 <script>
 (function () {
-  var T = {"en":{"pitch":"A mobile game of management and quick hands: keep your kebab shop open all night, serve your customers, open restaurants in eight districts and make them your own.","get":"Download","soon":"Coming soon","support":"Support","privacy":"Privacy","policy":"privacy policy (in French)","publisher":"Publisher: Passada."},"de":{"pitch":"Ein Handyspiel für Management und Geschick: Halte deinen Kebab-Imbiss die ganze Nacht offen, bediene deine Kunden, eröffne Restaurants in acht Vierteln und gestalte sie nach deinem Geschmack.","get":"Herunterladen","soon":"Demnächst","support":"Hilfe","privacy":"Datenschutz","policy":"Datenschutzerklärung (auf Französisch)","publisher":"Herausgeber: Passada."},"es":{"pitch":"Juego móvil de gestión y habilidad: mantén tu local de kebab abierto toda la noche, atiende a tus clientes, abre restaurantes en ocho barrios y personalízalos.","get":"Descargar","soon":"Próximamente","support":"Asistencia","privacy":"Privacidad","policy":"política de privacidad (en francés)","publisher":"Editor: Passada."},"it":{"pitch":"Gioco mobile di gestione e abilità: tieni aperto il tuo locale di kebab tutta la notte, servi i clienti, apri ristoranti in otto quartieri e personalizzali.","get":"Scarica","soon":"Prossimamente","support":"Assistenza","privacy":"Privacy","policy":"informativa sulla privacy (in francese)","publisher":"Editore: Passada."}};
+  var T = {"en":{"pitch":"A mobile game of management and quick hands: keep your kebab shop open all night, serve your customers, open restaurants in eight districts and make them your own.","get":"Download","soon":"Coming soon","support":"Support","privacy":"Privacy","policy":"privacy policy","publisher":"Publisher: Passada."},"de":{"pitch":"Ein Handyspiel für Management und Geschick: Halte deinen Kebab-Imbiss die ganze Nacht offen, bediene deine Kunden, eröffne Restaurants in acht Vierteln und gestalte sie nach deinem Geschmack.","get":"Herunterladen","soon":"Demnächst","support":"Hilfe","privacy":"Datenschutz","policy":"Datenschutzerklärung (auf Englisch)","publisher":"Herausgeber: Passada."},"es":{"pitch":"Juego móvil de gestión y habilidad: mantén tu local de kebab abierto toda la noche, atiende a tus clientes, abre restaurantes en ocho barrios y personalízalos.","get":"Descargar","soon":"Próximamente","support":"Asistencia","privacy":"Privacidad","policy":"política de privacidad (en inglés)","publisher":"Editor: Passada."},"it":{"pitch":"Gioco mobile di gestione e abilità: tieni aperto il tuo locale di kebab tutta la notte, servi i clienti, apri ristoranti in otto quartieri e personalizzali.","get":"Scarica","soon":"Prossimamente","support":"Assistenza","privacy":"Privacy","policy":"informativa sulla privacy (in inglese)","publisher":"Editore: Passada."}};
   var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
   var lang = '';
   for (var n = 0; n < list.length && !lang; n++) {
@@ -63,6 +63,9 @@
       var value = dict[nodes[i].getAttribute('data-t')];
       if (value) nodes[i].textContent = value;
     }
+    // La politique existe en français et en anglais : hors du français, le lien mène à la version anglaise.
+    var policy = document.getElementById('policy');
+    if (policy) policy.href = 'privacy-en.html';
   }
   var play = document.getElementById('android');
   if (play && play.href && /android/i.test(navigator.userAgent)) play.parentNode.insertBefore(play, play.parentNode.firstChild);
